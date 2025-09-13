@@ -1,0 +1,239 @@
+/* ---------- Reset & base ---------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;    /* keep header -> main -> footer flow */
+  background-color: rgb(17, 80, 255);
+  color: #fff;
+  text-align: center;
+  direction: rtl;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* ---------- AD banner (fixed/predictable height) ---------- */
+div.ad {
+  position: relative;
+  background-image: url("assets/images/img1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  max-width: 1100px;   /* keeps it from getting too wide on big screens */
+  height: 180px;       /* use px (not %) so it won't blow up */
+  margin: 15px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+  header#header {
+    max-width: 90%;       /* shrink to 90% of viewport */
+    margin: 0 auto;       /* center horizontally */
+  }
+}
+
+@media (max-width: 768px) {
+  div.ad {
+    max-width: 90%;       /* shrink to 90% of viewport */
+    margin: 0 auto; 
+    margin-top: 10px;      /* center horizontally */
+  }
+}
+
+
+div.ad::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 255, 0.45);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+div.ad:hover::after { opacity: 1; }
+
+div.ad a {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: white;
+  color: blue;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  z-index: 2;
+}
+div.ad:hover a { opacity: 1; }
+
+/* ---------- Header ---------- */
+header#header { padding: 12px 0; }
+header h1 {
+  display: inline-block;
+  background-color: white;
+  color: goldenrod;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin: 0;
+  margin-bottom: 10px;
+}
+
+/* ---------- HR (visible on light main background) ---------- */
+hr {
+  height: 2px;
+  width: 80%;
+  margin: 18px auto;
+  border: 0;
+  background: rgba(0,0,0,0.06);
+}
+
+/* ---------- Main area ---------- */
+main {
+  flex: 1;                  /* fill remaining space */
+  padding: 30px 18px;
+  background: #f4f6f9;
+  color: #222;              /* dark text inside main */
+}
+
+/* section container */
+main section {
+  max-width: 1100px;
+  margin: 0 auto 22px;
+  text-align: right;        /* better for Arabic content */
+}
+
+/* ---------- Toggle header (keeps your previous style, adjusted colors) ---------- */
+.section-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  color: #222;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(0,0,0,0.04);
+  user-select: none;
+}
+.section-toggle:hover { background: #f7f7f7; }
+.section-toggle .arrow { font-size: 1.2rem; }
+
+/* container for posts (JS will put your posts inside .section-content) */
+.section-content {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+/* ---------- Post card (smaller height, nicer spacing) ---------- */
+main section .post {
+  position: relative;
+  background: #fff;
+  color: #222;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  overflow: hidden;
+  width: 240px;           /* fixed card width */
+  padding: 12px;
+  margin: 6px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-height: 320px;      /* limit overall height */
+  flex-shrink: 0;         /* prevent shrinking */
+}
+
+/* hover lift */
+main section .post:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+}
+
+/* cap image height so card stays short */
+main section .post img {
+  width: 100%;
+  height: 130px;          /* capped height */
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* clamp description to 3 lines to avoid very tall cards */
+main section .post p {
+  font-size: 0.92rem;
+  color: #555;
+  margin: 6px 0 12px 0;
+  line-height: 1.3;
+}
+
+/* compact title + metadata */
+main section .post h4 {
+  font-size: 1.05rem;
+  margin: 6px 0;
+}
+main section .post small {
+  display: block;
+  font-size: 0.82rem;
+  color: #757575;
+  margin: 3px 0;
+}
+
+.img-container {
+  position: relative;
+  width: 100%;
+  height: 130px;   /* fixed image height */
+  overflow: hidden;
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.img-container .arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  color: white;
+  background: rgba(0,0,0,0.4);
+  padding: 4px 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+}
+
+.img-container .arrow.left {
+    left: 8px;
+}
+.img-container .arrow.right { 
+    right: 8px;
+}
+.img-container .arrow:hover {
+  background: rgba(0,0,0,0.7);
+}
+
+
+/* ---------- Footer ---------- */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 18px;
+  margin-top: auto;
+  direction: ltr;
+  background: transparent;
+}
+footer a { font-weight: 700; margin: 0 6px; color: goldenrod; }

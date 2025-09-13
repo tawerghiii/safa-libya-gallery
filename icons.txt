@@ -1,0 +1,5 @@
+video   : 📽
+camera  : 📷♡, 🅾
+person  : ☻
+location: 🌍
+facebook: ⓕ
